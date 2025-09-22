@@ -1,0 +1,21 @@
+# The main job for google_trend_th.
+resources:
+  jobs:
+    google_trend_th_job:
+      name: google_trend_th_job
+
+      trigger:
+        # Run this job every day, exactly one day from the last run; see https://docs.databricks.com/api/workspace/jobs/create#trigger
+        periodic:
+          interval: 1
+          unit: DAYS
+
+      tasks:
+      #   - task_key: notebook_task
+      #     notebook_task:
+      #       notebook_path: ../src/notebook.ipynb
+
+        - task_key: ETL_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.google_trend_th_pipeline.id}
+ 

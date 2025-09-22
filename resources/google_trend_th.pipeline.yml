@@ -1,0 +1,25 @@
+# The main pipeline for google_trend_th
+resources:
+  pipelines:
+    google_trend_th_pipeline:
+      name: google_trend_th_pipeline
+      catalog: workspace
+      schema: google_trend_th_${bundle.target}
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/pipeline.py
+      
+      environment:
+        dependencies: 
+          - google-cloud-bigquery
+          - google-auth
+          - google-auth-oauthlib
+          - google-auth-httplib2
+          - db-dtypes
+          - pandas
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
+        key_path : /Workspace/Users/panik.nikky@gmail.com/key.json
+
