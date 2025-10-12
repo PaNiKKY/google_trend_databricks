@@ -8,18 +8,12 @@ resources:
       serverless: true
       libraries:
         - glob:
-            include: ../src/pipeline.py
-      
-      environment:
-        dependencies: 
-          - google-cloud-bigquery
-          - google-auth
-          - google-auth-oauthlib
-          - google-auth-httplib2
-          - db-dtypes
-          - pandas
+            include: ../src/transformations/DLT_pipeline.py
 
       configuration:
         bundle.sourcePath: ${workspace.file_path}/src
-        key_path : /Workspace/Users/panik.nikky@gmail.com/key.json
+        bronze_schema: "${resources.schemas.bronze_schema.catalog_name}.${resources.schemas.bronze_schema.name}"
+        silver_schema: "${resources.schemas.silver_schema.catalog_name}.${resources.schemas.silver_schema.name}"
+        gold_schema: "${resources.schemas.gold_schema.catalog_name}.${resources.schemas.gold_schema.name}"
+
 

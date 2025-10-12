@@ -4,18 +4,35 @@ resources:
     google_trend_th_job:
       name: google_trend_th_job
 
-      trigger:
-        # Run this job every day, exactly one day from the last run; see https://docs.databricks.com/api/workspace/jobs/create#trigger
-        periodic:
-          interval: 1
-          unit: DAYS
+      schedule:
+        quartz_cron_expression: 0 0 10 ? * MON
+        timezone_id: Asia/Bangkok
+        pause_status: UNPAUSED
 
       tasks:
-      #   - task_key: notebook_task
-      #     notebook_task:
-      #       notebook_path: ../src/notebook.ipynb
+        - task_key: extract_terms_job
+          notebook_task:
+            notebook_path: ${workspace.file_path}/src/extractions/extract_terms.ipynb
+
+        - task_key: extract_rising_terms_job
+          notebook_task:
+            notebook_path: ${workspace.file_path}/src/extractions/extract_rising_terms.ipynb
 
         - task_key: ETL_pipeline
+          depends_on: 
+            - task_key: extract_terms_job
+            - task_key: extract_rising_terms_job
           pipeline_task:
             pipeline_id: ${resources.pipelines.google_trend_th_pipeline.id}
- 
+
+
+      parameters:
+        - name: job_start_iso
+          default: "{{job.start_time.iso_date}}"
+        - name: key_path
+          default: "${workspace.root_path}/../../../key.json"
+        - name: bronze_schema
+          default: "${resources.schemas.bronze_schema.name}"
+        - name: catalog
+          default: "${resources.schemas.bronze_schema.catalog_name}"
+
