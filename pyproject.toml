@@ -15,11 +15,7 @@ dev = [
     # Note that for local development, you should use a version that is not newer
     # than the remote cluster or serverless compute you connect to.
     # See also https://docs.databricks.com/dev-tools/databricks-connect.html.
-    "databricks-connect>=15.4,<15.5",
-    "google-cloud-bigquery",
-    "google-auth",
-    "google-auth-oauthlib",
-    "google-auth-httplib2",
+    "databricks-connect>=15.4,<15.5"
 
 ]
 
