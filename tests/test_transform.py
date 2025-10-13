@@ -1,5 +1,6 @@
 import pytest
 from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 from pyspark.sql.functions import col
 from pyspark.sql.types import *
 from math import log
@@ -11,7 +12,8 @@ from utils.transform import clean_top_terms, clean_top_rising_terms, agg_top_ter
 @pytest.fixture(scope="session")
 def spark():
     """Create a Spark session for testing."""
-    spark = SparkSession.builder.master("local[1]").appName("pytest").getOrCreate()
+    # spark = SparkSession.builder.master("local[1]").appName("pytest").getOrCreate()
+    spark = DatabricksSession.builder.serverless().getOrCreate()
         
     yield spark
     spark.stop()
