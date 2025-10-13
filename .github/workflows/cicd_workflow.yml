@@ -36,7 +36,7 @@ jobs:
   
   dev_deploy:
     name: 'Deploy bundle dev'
-    need: unit_tests
+    needs: unit_tests
     runs-on: ubuntu-latest
 
     steps:
