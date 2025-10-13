@@ -27,7 +27,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pytest pyspark
+          pip install pytest
           pip install --upgrade "databricks-connect==16.4.*"
 
       - name: Run unit tests
