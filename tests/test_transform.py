@@ -11,7 +11,7 @@ from utils.transform import clean_top_terms, clean_top_rising_terms, agg_top_ter
 @pytest.fixture(scope="session")
 def spark():
     """Create a Spark session for testing."""
-    spark = SparkSession.builder.appName("pytest").getOrCreate()
+    spark = SparkSession.builder.master("local[1]").appName("pytest").getOrCreate()
         
     yield spark
     spark.stop()
